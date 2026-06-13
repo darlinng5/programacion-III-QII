@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35122.118
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinFormsApp1", "WinFormsApp1.csproj", "{0C13243E-5600-4152-96BB-4D3A77D3265C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0C13243E-5600-4152-96BB-4D3A77D3265C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C13243E-5600-4152-96BB-4D3A77D3265C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C13243E-5600-4152-96BB-4D3A77D3265C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C13243E-5600-4152-96BB-4D3A77D3265C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FE825C40-7FE5-47D0-9EC1-3175EB62928B}
+	EndGlobalSection
+EndGlobal
