@@ -35,8 +35,6 @@
             label2 = new Label();
             txt_lastName = new TextBox();
             btn_save = new Button();
-            dataGridView1 = new DataGridView();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // Id
@@ -98,21 +96,11 @@
             btn_save.UseVisualStyleBackColor = true;
             btn_save.Click += btn_save_Click;
             // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(74, 233);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(736, 188);
-            dataGridView1.TabIndex = 7;
-            // 
             // Customer
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(937, 450);
-            Controls.Add(dataGridView1);
             Controls.Add(btn_save);
             Controls.Add(txt_lastName);
             Controls.Add(label2);
@@ -122,7 +110,6 @@
             Controls.Add(Id);
             Name = "Customer";
             Text = "Customer";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -136,6 +123,5 @@
         private Label label2;
         private TextBox txt_lastName;
         private Button btn_save;
-        private DataGridView dataGridView1;
     }
 }

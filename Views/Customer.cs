@@ -36,9 +36,9 @@ namespace WinFormsApp1.Views
             CustomerController controller = new CustomerController();
             controller.SaveCustomer(id, txt_name.Text, txt_lastName.Text, ListOfCustomers);
 
-            dataGridView1.DataSource = null;
-            dataGridView1.DataSource = ListOfCustomers;
-
+            //dataGrid.DataSource = null;
+            //dataGrid.DataSource = ListOfCustomers.ToList();
+           
             txt_id.Clear();
             txt_name.Clear();
             txt_lastName.Clear();
