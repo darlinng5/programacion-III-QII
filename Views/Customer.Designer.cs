@@ -35,6 +35,8 @@
             label2 = new Label();
             txt_lastName = new TextBox();
             btn_save = new Button();
+            dataGrid = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dataGrid).BeginInit();
             SuspendLayout();
             // 
             // Id
@@ -95,12 +97,20 @@
             btn_save.Text = "Guardar";
             btn_save.UseVisualStyleBackColor = true;
             btn_save.Click += btn_save_Click;
-            // 
+            //
+            // dataGrid
+            //
+            dataGrid.Location = new Point(180, 220);
+            dataGrid.Name = "dataGrid";
+            dataGrid.Size = new Size(550, 200);
+            dataGrid.TabIndex = 7;
+            //
             // Customer
-            // 
+            //
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(937, 450);
+            Controls.Add(dataGrid);
             Controls.Add(btn_save);
             Controls.Add(txt_lastName);
             Controls.Add(label2);
@@ -110,6 +120,8 @@
             Controls.Add(Id);
             Name = "Customer";
             Text = "Customer";
+            Load += Customer_Load;
+            ((System.ComponentModel.ISupportInitialize)dataGrid).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -123,5 +135,6 @@
         private Label label2;
         private TextBox txt_lastName;
         private Button btn_save;
+        private DataGridView dataGrid;
     }
 }

@@ -33,5 +33,26 @@ namespace WinFormsApp1.Controllers
             cmd.Parameters.AddWithValue("@LastName", lastName);
             cmd.ExecuteNonQuery();
         }
+
+        public List<Customer> GetCustomers()
+        {
+            var customers = new List<Customer>();
+            using var conn = _db.GetConnection();
+            conn.Open();
+
+            string query = "SELECT Id, Name, LastName FROM Customers";
+            using var cmd = new SqlCommand(query, conn);
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                customers.Add(new Customer
+                {
+                    Id = reader.GetInt32(0),
+                    Name = reader.GetString(1),
+                    LastName = reader.GetString(2)
+                });
+            }
+            return customers;
+        }
     }
 }

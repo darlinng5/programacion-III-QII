@@ -25,6 +25,12 @@ namespace WinFormsApp1.Views
 
         }
 
+        private void Customer_Load(object sender, EventArgs e)
+        {
+            CustomerController controller = new CustomerController();
+            dataGrid.DataSource = controller.GetCustomers();
+        }
+
         private void btn_save_Click(object sender, EventArgs e)
         {
             if (!int.TryParse(txt_id.Text, out int id))
@@ -36,9 +42,8 @@ namespace WinFormsApp1.Views
             CustomerController controller = new CustomerController();
             controller.SaveCustomer(id, txt_name.Text, txt_lastName.Text, ListOfCustomers);
 
-            //dataGrid.DataSource = null;
-            //dataGrid.DataSource = ListOfCustomers.ToList();
-           
+            dataGrid.DataSource = controller.GetCustomers();
+
             txt_id.Clear();
             txt_name.Clear();
             txt_lastName.Clear();
