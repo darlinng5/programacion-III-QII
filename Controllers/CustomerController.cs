@@ -54,5 +54,14 @@ namespace WinFormsApp1.Controllers
             }
             return customers;
         }
+
+        public void DeleteCustomer(int id)
+        {
+            using var conn = _db.GetConnection();
+            conn.Open();
+            using var cmd = new SqlCommand("DELETE FROM Customers WHERE Id = @Id", conn);
+            cmd.Parameters.AddWithValue("@Id", id);
+            cmd.ExecuteNonQuery();
+        }
     }
 }

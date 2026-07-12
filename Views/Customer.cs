@@ -27,8 +27,23 @@ namespace WinFormsApp1.Views
 
         private void Customer_Load(object sender, EventArgs e)
         {
-            CustomerController controller = new CustomerController();
-            dataGrid.DataSource = controller.GetCustomers();
+            LoadCustomers();
+        }
+
+        private void LoadCustomers()
+        {
+            dataGrid.DataSource = new CustomerController().GetCustomers();
+            if (!dataGrid.Columns.Contains("Eliminar"))
+                dataGrid.Columns.Add(new DataGridViewButtonColumn { Name = "Eliminar", HeaderText = "Eliminar", Text = "Eliminar", UseColumnTextForButtonValue = true });
+        }
+
+        private void dataGrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && dataGrid.Columns[e.ColumnIndex].Name == "Eliminar")
+            {
+                new CustomerController().DeleteCustomer((int)dataGrid.Rows[e.RowIndex].Cells["Id"].Value);
+                LoadCustomers();
+            }
         }
 
         private void btn_save_Click(object sender, EventArgs e)
@@ -42,7 +57,7 @@ namespace WinFormsApp1.Views
             CustomerController controller = new CustomerController();
             controller.SaveCustomer(id, txt_name.Text, txt_lastName.Text, ListOfCustomers);
 
-            dataGrid.DataSource = controller.GetCustomers();
+            LoadCustomers();
 
             txt_id.Clear();
             txt_name.Clear();

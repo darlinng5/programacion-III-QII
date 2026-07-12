@@ -104,6 +104,7 @@
             dataGrid.Name = "dataGrid";
             dataGrid.Size = new Size(550, 200);
             dataGrid.TabIndex = 7;
+            dataGrid.CellContentClick += dataGrid_CellContentClick;
             //
             // Customer
             //
